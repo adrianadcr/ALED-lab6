@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<link rel="stylesheet" href="estilos.css">
+	</head>
+	<body>
+		<header>
+		<table> 
+		<tr>
+		<td> <img src="logo.png"/> </td>
+		<th> <h1>Gestión hospitalaria</h1> </th>
+		</tr>
+		</table>
+		</header>
+		
+		<nav>
+		<a href="index.html" style="color: rgb(87, 2, 53)">Inicio</a>
+		<a href="alta.html" style="color:  rgb(87, 2, 53)">Alta</a>
+		<a href="baja.html" style="color: rgb(87, 2, 53)">Baja</a>
+		<a href="consulta.html" style="color: rgb(87, 2, 53)">Consulta</a>
+		</nav>
+		
+		<section>
+		<h1>Baja</h1>
+		<form name="formulario" method="post" action="baja">
+		<table width="450px">
+		<tr>
+		<select name="nombre">
+			<option value="paquita">Paquita Salas</option>
+			<option value="po">Po Kungfupanda</option>
+			<option value="perry">Perry Elornitorrico</option>
+			<option value="susanita">Susanita Tieneunratón</option>
+		</select>
+		</tr>
+		<tr>
+		<td colspan="2">
+		<input type="submit" value="Submit">
+		</td>
+		</tr>
+		</table>
+		</form>
+		</section>
+		
+		<script>
+		function validar() {
+			let numero, letra, letras, formato;
+			letras = 'TRWAGMYFPDXBNJZSQVHLCKET';
+			formato = /^\d{8}[a-zA-Z]$/;
+			const campoDni = document.forms["formulario"]["dni"];
+			const dni = campoDni.value.trim().toUpperCase();
+			if(formato.test(dni)){
+			numero = dni.substr(0, dni.length-1);
+			letra = dni.substr(dni.length-1, 1);
+			numero = numero % 23;
+			letras=letras.substring(numero, numero+1);
+			if (letras!=letra) {
+			alert("Letra errónea");
+			return false;
+			}
+			else
+			return true;
+			}
+			else{
+			alert("Formato erróneo");
+			return false;
+			}
+			}
+		</script>
+		
+		
+		<footer>
+		Adriana Díaz-Carrasco Rufo. Enviar email a <a href="mailto:adriana.diaz@alumnos.upm.es" style="color: #7A0034">adriana.diaz@alumnos.upm.es</a> 
+		</footer>
+		
+	</body>
+</html>
