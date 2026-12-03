@@ -1,0 +1,27 @@
+@charset "UTF-8";
+* {
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	font: 16px Helvetica, sans-serif;
+}
+
+header,nav,section{
+	background: #ffe4e9;
+	border: 1px solid #999;
+	padding: 1%;
+	margin-bottom: 1px;
+	color: #2A2228;
+}
+
+footer{
+	background: #FFB6C1;
+	text-align: center;
+}
+
+a{
+	margin: 0px 10px 0px 0px;
+}
+
